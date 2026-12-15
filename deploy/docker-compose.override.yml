@@ -1,0 +1,22 @@
+# Local settings layered over the upstream compose file, which is replaced on
+# every publish. Keep all server-specific changes here.
+name: itsaplan
+services:
+  minio:
+    mem_limit: 512m
+  postgres:
+    mem_limit: 768m
+  api:
+    mem_limit: 768m
+    ports: !override
+      - '127.0.0.1:13100:3000'
+  worker:
+    mem_limit: 512m
+  bot:
+    mem_limit: 256m
+  web:
+    # WEB_IMAGE (in .env) points at a locally built image; unset = stock upstream.
+    image: ${WEB_IMAGE:-ghcr.io/croffasia/itsaplan-web:${VERSION:-latest}}
+    mem_limit: 512m
+    ports: !override
+      - '127.0.0.1:13101:3001'
